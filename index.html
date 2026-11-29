@@ -830,7 +830,7 @@ info@nasirtech.ca
 <p>Niagara Falls, Ontario, Canada</p>
 </div>
 </div>
-<form class="enquiry" id="enquiry"><h3>Project Enquiry</h3><p>Complete the details below to prepare an email in your email application. Please do not include confidential information.</p><label for="en-name">Name</label><input autocomplete="name" id="en-name" required=""/><label for="en-email">Email</label><input autocomplete="email" id="en-email" required="" type="email"/><label for="en-service">Service</label><select id="en-service"><option>Website development</option><option>Institutional portal</option><option>AI and automation</option><option>Data and financial analytics</option><option>Website maintenance</option><option>Other</option></select><label for="en-message">Project details</label><textarea id="en-message" required="" rows="5"></textarea><button class="btn-primary" type="submit">Prepare Enquiry Email</button><noscript><p>Please email info@nasirtech.ca directly.</p></noscript></form></section>
+<form class="enquiry" id="enquiry" action="https://formspree.io/f/mbgoeneq" method="POST"><h3>Project Enquiry</h3><p>Complete the details below to send your project enquiry directly to our team. Please do not include confidential information.</p><label for="en-name">Name</label><input autocomplete="name" id="en-name" name="name" required=""/><label for="en-email">Email</label><input autocomplete="email" id="en-email" name="email" required="" type="email"/><label for="en-service">Service</label><select id="en-service" name="service"><option>Website development</option><option>Institutional portal</option><option>AI and automation</option><option>Data and financial analytics</option><option>Website maintenance</option><option>Other</option></select><label for="en-message">Project details</label><textarea id="en-message" name="message" required="" rows="5"></textarea><button class="btn-primary" type="submit">Submit Project Enquiry</button><p id="en-status" role="status" aria-live="polite"></p></form></section>
 <!-- FOOTER -->
 <footer>
 <div class="footer-content">
@@ -853,5 +853,27 @@ info@nasirtech.ca
 </footer>
 <!-- FLOATING WHATSAPP BUTTON -->
 <a aria-label="Chat with Nasir Tech on WhatsApp" class="whatsapp-float" href="https://wa.me/19053299863" rel="noopener noreferrer" target="_blank">💬</a>
-<script>document.getElementById('enquiry').addEventListener('submit',function(e){e.preventDefault();const get=id=>document.getElementById(id).value;const body='Name: '+get('en-name')+'\nEmail: '+get('en-email')+'\nService: '+get('en-service')+'\n\n'+get('en-message');window.location.href='mailto:info@nasirtech.ca?subject='+encodeURIComponent('Nasir Tech project enquiry')+'&body='+encodeURIComponent(body);});</script></body>
+<script>
+const enquiryForm = document.getElementById('enquiry');
+const enquiryStatus = document.getElementById('en-status');
+enquiryForm.addEventListener('submit', async function (event) {
+  event.preventDefault();
+  const button = enquiryForm.querySelector('button[type="submit"]');
+  button.disabled = true;
+  enquiryStatus.textContent = 'Sending your enquiry…';
+  try {
+    const response = await fetch(enquiryForm.action, {
+      method: 'POST', body: new FormData(enquiryForm),
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) throw new Error('Submission failed');
+    enquiryForm.reset();
+    enquiryStatus.textContent = 'Thank you! Your enquiry has been submitted successfully. Our team will be in touch.';
+  } catch (error) {
+    enquiryStatus.textContent = 'We could not confirm your submission. Please try again or email info@nasirtech.ca directly.';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script></body>
 </html>
